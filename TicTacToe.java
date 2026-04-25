@@ -56,12 +56,21 @@ public class TicTacToe {
         return sc.nextInt();
     }
 
+    // UC4: Convert slot (1-9) to row and column
+    public int[] convertSlotToIndices(int slot) {
+        int index = slot - 1; // 0-based indexing
+        int row = index / 3;
+        int col = index % 3;
+        return new int[]{row, col};
+    }
+
     public static void main(String[] args) {
         TicTacToe game = new TicTacToe();
         game.displayBoard();
         game.performToss();
         
         int slot = game.getSlotInput();
-        System.out.println("User selected slot: " + slot);
+        int[] indices = game.convertSlotToIndices(slot);
+        System.out.println("Converted to Board Indices -> Row: " + indices[0] + ", Column: " + indices[1]);
     }
 }
