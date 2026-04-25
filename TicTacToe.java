@@ -1,4 +1,5 @@
 import java.util.Random;
+import java.util.Scanner;
 
 public class TicTacToe {
     private char[][] board;
@@ -48,9 +49,19 @@ public class TicTacToe {
         }
     }
 
+    // UC3: Accept user slot input (1-9)
+    public int getSlotInput() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter slot number (1-9): ");
+        return sc.nextInt();
+    }
+
     public static void main(String[] args) {
         TicTacToe game = new TicTacToe();
         game.displayBoard();
         game.performToss();
+        
+        int slot = game.getSlotInput();
+        System.out.println("User selected slot: " + slot);
     }
 }
