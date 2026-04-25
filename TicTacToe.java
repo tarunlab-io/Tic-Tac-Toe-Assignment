@@ -64,6 +64,21 @@ public class TicTacToe {
         return new int[]{row, col};
     }
 
+    // UC5: Validate the user move
+    public boolean validateMove(int row, int col) {
+        // Boundary check (Row and column must be 0-2)
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            System.out.println("Invalid input: Position out of bounds.");
+            return false;
+        }
+        // Cell empty check
+        if (board[row][col] != '-') {
+            System.out.println("Invalid move: Cell already occupied.");
+            return false;
+        }
+        return true;
+    }
+
     public static void main(String[] args) {
         TicTacToe game = new TicTacToe();
         game.displayBoard();
@@ -71,6 +86,11 @@ public class TicTacToe {
         
         int slot = game.getSlotInput();
         int[] indices = game.convertSlotToIndices(slot);
-        System.out.println("Converted to Board Indices -> Row: " + indices[0] + ", Column: " + indices[1]);
+        
+        if (game.validateMove(indices[0], indices[1])) {
+            System.out.println("Move is valid. Proceeding...");
+        } else {
+            System.out.println("Move is invalid. Action rejected.");
+        }
     }
 }
