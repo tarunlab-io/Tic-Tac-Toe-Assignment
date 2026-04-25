@@ -1,5 +1,10 @@
+import java.util.Random;
+
 public class TicTacToe {
     private char[][] board;
+    private char player1Symbol;
+    private char player2Symbol;
+    private int currentPlayer;
 
     public TicTacToe() {
         board = new char[3][3];
@@ -26,8 +31,26 @@ public class TicTacToe {
         }
     }
 
+    // UC2: Toss to decide first player and symbols
+    public void performToss() {
+        Random rand = new Random();
+        int toss = rand.nextInt(2); // 0 or 1
+        if (toss == 0) {
+            currentPlayer = 1;
+            player1Symbol = 'X';
+            player2Symbol = 'O';
+            System.out.println("Toss result: Player 1 starts first with symbol 'X'");
+        } else {
+            currentPlayer = 2;
+            player2Symbol = 'X';
+            player1Symbol = 'O';
+            System.out.println("Toss result: Player 2 starts first with symbol 'X'");
+        }
+    }
+
     public static void main(String[] args) {
         TicTacToe game = new TicTacToe();
         game.displayBoard();
+        game.performToss();
     }
 }
